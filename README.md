@@ -1,689 +1,691 @@
-<img src="./logo_probe.png"/>
 
-                  ██████▒                                                                                                
-                ██████████▒                                                                                             
-              ███▒ ████▒ ███▒                                                                                            
-      ███████▒      █▒      ███████▒    ████████████▒                                ████▒                                
-    ███████▒        █▒        ███████▒  ███████████████▒                             ████▒                                
-    ████████▒       █▒       ████████▒  ████▒      █████▒                            ████▒                                
-     ████▒ ███▒     █▒     ███▒ ████▒   ████▒       █████▒██████████▒  ██████████▒   ████▒█████████▒      ██████████▒     
-      █▒      ██▒ ██████▒ ██▒     █▒    ████▒       █████▒██████████▒██████████████▒ ███████████████▒   ██████████████▒   
-      █▒        ██████████▒       █▒    ████▒      █████▒ ██████▒   █████▒     █████▒█████▒     █████▒ █████▒     █████▒  
-      █▒        ██████████▒       █▒    ███████████████▒  █████▒    ████▒       ████▒████▒       █████▒████████████████▒  
-      █▒      ██▒ ██████▒ ██▒     █▒    ███████████▒      ████▒     ████▒       ████▒████▒       █████▒███████████████▒   
-     ████▒ ████▒    █▒     ███▒ ████▒   ████▒             ████▒     █████▒     █████▒█████▒     █████▒ █████▒             
-    ████████▒       █▒       ████████▒  ████▒             ████▒      ██████████████▒ ███████████████▒   ██████████████▒   
-    ███████▒        █▒        ███████▒  ████▒             █████▒       ██████████▒   ███▒█████████▒      ████████████▒    
-     ████████▒      █▒      ████████▒                                                                                    
-             ████▒ ████▒ ████▒                                                                                           
-                ██████████▒                                                                                              
-                  ██████▒                                                                                                                                                                                  
+<img src="./probe.gif" style="width: 100%;"/>             
                         
-Probe é um framework de código aberto para experimentar, testar e avaliar Modelos de Linguagem de Grande Escala (LLMs). Ele permite que desenvolvedores validem respostas de modelos, meçam a consistência comportamental, comparem configurações e monitorem a qualidade de aplicações de IA por meio de critérios de avaliação personalizáveis.
+# PROBE
 
+## Visão do Projeto e Diretrizes de Desenvolvimento
 
-**Documento de visão e arquitetura do produto**
-
-Versão conceitual: 0.1
+**Versão 3.0 — Dezembro de 2026**
 
 ---
 
 # 1. Visão geral
 
-O Probe é um framework de experimentação, avaliação e monitoramento comportamental de aplicações que utilizam Large Language Models (LLMs).
+O Probe é um ambiente de desenvolvimento e experimentação do comportamento de modelos de linguagem (LLMs).
 
-Seu objetivo é permitir que desenvolvedores testem sistematicamente modelos, prompts e aplicações baseadas em IA, verificando se as respostas produzidas estão de acordo com o conhecimento disponível, o comportamento esperado e os critérios de qualidade definidos.
+Seu objetivo é oferecer ao desenvolvedor um ambiente controlado para construir prompts, organizar contextos, executar experimentos, avaliar respostas e comparar o comportamento de diferentes modelos.
 
-O Probe busca resolver um problema recorrente no desenvolvimento de aplicações com LLMs: a dificuldade de garantir que o comportamento de um modelo continue adequado ao longo do tempo.
+O Probe não pretende impor uma metodologia de desenvolvimento ou uma definição universal de qualidade. Ele fornece ferramentas para que o desenvolvedor conduza suas próprias experimentações.
 
-Uma aplicação pode funcionar corretamente durante o desenvolvimento e apresentar comportamentos inesperados após alterações em prompts, modelos, parâmetros, contextos ou dados de entrada.
+A ferramenta é organizada em torno de um console interativo, apoiado por uma Engine responsável pela execução, avaliação, persistência e gerenciamento dos experimentos.
 
-O Probe permite criar experimentos reproduzíveis, executar múltiplas iterações, comparar resultados e identificar possíveis problemas.
+O desenvolvedor define o que deseja testar, quais contextos são relevantes e quais critérios determinam um resultado satisfatório.
 
-Além dos testes manuais, permite integrar avaliações a processos automatizados, possibilitando monitorar continuamente a qualidade das aplicações.
+O Probe oferece as operações necessárias para realizar esse processo de maneira organizada, reproduzível e rastreável.
 
-## 1.1 Objetivos
+# 2. Princípios fundamentais
 
-- Experimentar diferentes modelos e configurações.
-- Avaliar respostas geradas por LLMs.
-- Identificar alucinações e inconsistências.
-- Verificar a fidelidade das respostas ao conhecimento disponível.
-- Avaliar a coerência com comportamentos esperados.
-- Identificar regressões após alterações em prompts ou modelos.
-- Comparar diferentes versões de prompts e modelos.
-- Automatizar a preparação de dados para testes.
-- Integrar avaliações a pipelines externos.
-- Monitorar continuamente o comportamento de aplicações em produção.
+## 2.1. Ferramenta, não metodologia
 
-# 2. Principais funcionalidades
+O Probe não determina como um desenvolvedor deve construir seus prompts ou avaliar seus modelos.
 
-O Probe será organizado em torno de cinco capacidades principais.
+Ele disponibiliza operações e estruturas que permitem diferentes abordagens de experimentação.
 
-## 2.1 Experimentação
+## 2.2. Controle do desenvolvedor
 
-Permite executar experimentos com diferentes modelos, prompts, parâmetros e conjuntos de dados.
+O desenvolvedor é responsável por definir:
 
-Um experimento pode definir:
+- O conteúdo dos prompts.
+- Os contextos utilizados.
+- As variáveis e suas relações.
+- Os conjuntos de perguntas e respostas.
+- Os critérios de avaliação.
+- Os limites aceitáveis para cada dimensão.
 
-- Modelo utilizado.
-- Prompt principal.
-- Instruções complementares.
-- Contexto disponibilizado.
-- Perguntas ou entradas.
-- Respostas de referência.
-- Quantidade de iterações.
-- Dimensões de avaliação.
-- Parâmetros de execução.
+## 2.3. Transparência
 
-O desenvolvedor poderá executar o mesmo experimento em diferentes modelos ou configurações e comparar os resultados.
+As operações devem ser explícitas e rastreáveis.
 
-## 2.2 Avaliação multidimensional
+O Probe não deve realizar transformações sem que o desenvolvedor consiga compreender o que foi feito e qual estado foi utilizado.
 
-O Probe não deve depender exclusivamente da comparação entre uma resposta produzida e uma resposta ideal.
+## 2.4. Simplicidade operacional
 
-A qualidade de uma resposta pode ser analisada por diferentes dimensões.
+O console deve oferecer operações intuitivas, sem exigir que o usuário memorize estruturas internas complexas.
 
-### Dimensões nativas iniciais
+A interface não deve se transformar em uma linguagem de programação genérica. Seu propósito é facilitar a construção, execução e análise de experimentos com LLMs.
 
-**Fidelidade ao conhecimento**
+# 3. Objetivos
 
-Avalia se a resposta respeita as informações disponíveis, evitando invenções, contradições e revelações indevidas.
+O Probe deve permitir:
 
-**Similaridade com a resposta**
+1. Criar e organizar projetos.
+2. Construir e editar prompts.
+3. Gerenciar variáveis e contextos.
+4. Associar arquivos externos aos contextos.
+5. Executar conversas e testes individuais.
+6. Executar testes em lote.
+7. Gerar perguntas alternativas.
+8. Avaliar respostas com critérios definidos pelo desenvolvedor.
+9. Comparar modelos e configurações.
+10. Recuperar estados anteriores.
+11. Registrar operações e resultados.
+12. Reproduzir experimentos anteriores.
 
-Avalia se a resposta preserva o conteúdo semântico essencial de uma resposta de referência.
+# 4. Estrutura conceitual
 
-Não exige correspondência literal de palavras ou frases.
+## 4.1. Project
 
-**Coerência comportamental**
+Representa o projeto do Probe.
 
-Avalia se a resposta apresenta o comportamento esperado diante da pergunta e do contexto.
+Contém as configurações, os experimentos, os arquivos associados e as referências necessárias para organizar o trabalho.
 
-Verifica, por exemplo, se o modelo reconhece suas limitações, evita especulações indevidas e responde adequadamente à situação.
+Um projeto é inicializado com:
 
-### Dimensões personalizadas
-
-O usuário poderá:
-
-- Criar novas dimensões.
-- Editar dimensões existentes.
-- Ativar ou desativar dimensões.
-- Excluir dimensões personalizadas.
-- Configurar descrições e instruções de avaliação.
-- Definir pesos e critérios específicos, quando aplicável.
-
-Exemplos:
-
-| Dimensão | Aplicação |
-|---|---|
-| Clareza | Assistentes virtuais |
-| Objetividade | Atendimento ao cliente |
-| Precisão técnica | Assistentes especializados |
-| Segurança | Aplicações sensíveis |
-| Consistência da personalidade | Personagens virtuais |
-| Coerência temporal | Sistemas de diálogo |
-| Adequação ao contexto | Agentes de IA |
-
-As dimensões nativas deverão possuir configurações padrão, mas não deverão limitar a personalização.
-
-## 2.3 Testes de regressão
-
-Permite executar novamente conjuntos de testes para identificar alterações indesejadas no comportamento dos modelos.
-
-Exemplos:
-
-- Verificar se uma mudança de prompt prejudicou respostas anteriores.
-- Comparar dois modelos utilizando os mesmos testes.
-- Identificar perda de fidelidade ao conhecimento.
-- Detectar mudanças na interpretação de instruções.
-- Comparar diferentes versões de configurações.
-
-Os resultados devem preservar as informações sobre as versões utilizadas em cada execução.
-
-## 2.4 Monitoramento comportamental
-
-Permite avaliar continuamente interações reais de uma aplicação.
-
-O desenvolvedor poderá selecionar perguntas e respostas produzidas por usuários da plataforma, fornecer os contextos correspondentes e submetê-las ao Probe para avaliação.
-
-Exemplos:
-
-- Monitorar a qualidade de um assistente virtual.
-- Avaliar respostas de um chatbot de atendimento.
-- Verificar a consistência de agentes especializados.
-- Identificar alucinações em interações reais.
-- Detectar mudanças no comportamento após atualizações de modelos.
-
-O monitoramento pode utilizar amostras de interações armazenadas pela aplicação.
-
-O Probe não precisa coletar diretamente as interações. A aplicação ou um processo externo pode preparar os dados e fornecê-los ao experimento.
-
-## 2.5 Comparação de resultados
-
-O Probe deverá permitir comparar:
-
-- Modelos diferentes.
-- Versões de prompts.
-- Configurações de parâmetros.
-- Dimensões de avaliação.
-- Resultados históricos.
-- Execuções diferentes do mesmo experimento.
-
-O objetivo é fornecer evidências para que o desenvolvedor consiga identificar qual configuração apresenta o comportamento mais adequado.
-
-# 3. Estrutura de um experimento
-
-Um experimento representa uma unidade de avaliação.
-
-Ele reúne as informações necessárias para preparar entradas, executar modelos e avaliar os resultados.
-
-Exemplo conceitual:
-
-```yaml
-experiment:
-  name: customer_assistant
-  description: Avaliação do assistente de atendimento
-
-model:
-  provider: openai
-  name: gpt-4o-mini
-  temperature: 0.3
-
-prompt:
-  file: prompts/assistant.txt
-
-data:
-  prepare:
-    language: python
-    script: scripts/prepare_data.py
-
-iterations: 5
-
-evaluation:
-  profile: virtual_assistant
-  dimensions:
-    - knowledge_fidelity
-    - answer_similarity
-    - behavioral_coherence
+```bash
+probe init
 ```
 
-A estrutura deverá permitir configurações simples por padrão e personalizações mais avançadas quando necessárias.
+Para abrir um projeto existente:
 
-# 4. Preparação dinâmica de dados
+```bash
+probe .
+```
 
-Uma funcionalidade importante do Probe será permitir que scripts preparem os dados utilizados nos experimentos.
+O comando deve identificar o manifesto do projeto, inicializar o ambiente e recuperar a sessão anterior.
 
-Isso possibilita utilizar informações dinâmicas, sem precisar cadastrar manualmente todas as perguntas e contextos.
+## 4.2. Experiment
 
-Por exemplo:
+Representa uma configuração de experimentação.
 
-1. Um script consulta uma API.
-2. Outro script consulta um banco de dados.
-3. Os dados são transformados em casos de teste.
-4. O Probe recebe os casos preparados.
-5. O experimento é executado.
+Define os elementos utilizados para executar um conjunto de testes, incluindo:
 
-Os scripts poderão ser escritos em diferentes linguagens, como:
+- Prompt.
+- Variáveis.
+- Contextos fixos.
+- Variáveis parametrizadas.
+- Modelos.
+- Iterações.
+- Critérios de avaliação.
 
-- Python.
-- JavaScript / TypeScript.
-- PHP.
-- Outras linguagens suportadas pelo runtime.
+Um experimento pode ser executado novamente sem precisar reconstruir manualmente sua configuração.
 
-Exemplo de estrutura:
+## 4.3. Session
+
+Representa o ambiente de trabalho do desenvolvedor.
+
+Armazena o estado atual de exploração, as alterações realizadas e o contexto de interação com o Probe.
+
+A sessão permite interromper o trabalho e retomá-lo posteriormente.
+
+## 4.4. Run
+
+Representa uma execução realizada pelo Probe.
+
+Cada execução deve preservar os elementos utilizados naquele momento, incluindo:
+
+- Prompt efetivamente utilizado.
+- Valores das variáveis.
+- Arquivos e conteúdos associados.
+- Configuração do modelo.
+- Parâmetros de execução.
+- Respostas produzidas.
+
+## 4.5. Snapshot
+
+Representa uma cópia imutável do conteúdo utilizado em uma execução.
+
+O snapshot garante que alterações posteriores nos arquivos originais não modifiquem retroativamente o conteúdo de uma execução anterior.
+
+## 4.6. Test case
+
+Representa uma unidade de teste reproduzível, composta pelos contextos, entradas e referências necessários para avaliar determinado comportamento.
+
+# 5. Ambiente interativo
+
+O console é a interface central do Probe.
+
+Ele deve funcionar como um ambiente interativo de exploração, permitindo que o desenvolvedor consulte e modifique recursos sem precisar conhecer a implementação interna da ferramenta.
+
+A interface deve distinguir quatro tipos de interação:
+
+- **Consulta:** uma expressão isolada exibe seu resultado.
+- **Atribuição:** modifica o estado de trabalho.
+- **Comando:** executa uma operação.
+- **Comentário:** registra uma anotação em linguagem natural.
+
+Exemplo de consulta:
+
+```python
+history.vars.o_que_voce_sabe --id 4
+```
+
+O resultado é exibido diretamente no console, sem necessidade de utilizar `print`.
+
+Exemplo de atribuição:
+
+```python
+vars.pergunta = ["Onde você estava naquela noite?"]
+```
+
+Exemplo de operação:
+
+```python
+history.config.analise.append("./nova_dimensao.json")
+```
+
+Exemplo de comentário:
+
+```text
+Esse modelo apresentou os melhores resultados até agora.
+Se houver regressão, considerar o retorno à configuração anterior.
+```
+
+Comentários não devem alterar prompts ou contextos. São anotações associadas ao ambiente de trabalho.
+
+# 6. Objetos globais e organização dos recursos
+
+O Probe disponibiliza objetos globais para organizar o acesso aos seus recursos.
+
+Essa estrutura reduz a necessidade de memorizar diferentes mecanismos de acesso e evita conflitos entre nomes internos e variáveis criadas pelo desenvolvedor.
+
+## 6.1. Objetos principais
+
+| Objeto | Responsabilidade |
+|---|---|
+| `prompt` | Prompt ativo |
+| `vars` | Variáveis e contextos atuais |
+| `responses` | Respostas geradas |
+| `history` | Interface de acesso aos dados persistidos |
+| `models` | Modelos disponíveis |
+| `experiments` | Experimentos cadastrados |
+
+Os nomes e as operações específicas ainda podem evoluir.
+
+## 6.2. Variáveis e contextos
+
+As variáveis são identificadas no prompt por delimitadores:
+
+```python
+prompt = """
+Você é um personagem.
+
+{{o_que_voce_sabe}}
+{{possiveis_respostas}}
+{{pergunta}}
+"""
+```
+
+O Probe identifica as variáveis utilizadas e exige que suas chaves estejam cadastradas.
+
+Exemplo:
+
+```python
+vars.o_que_voce_sabe = "./o_que_voce_sabe.var"
+
+vars.possiveis_respostas = [
+    "Resposta 1",
+    "Resposta 2"
+]
+
+vars.pergunta = [
+    "Onde você estava naquela noite?",
+    "Você conhecia Ricardo?"
+]
+```
+
+Uma variável pode conter:
+
+- Strings.
+- Listas.
+- Objetos.
+- Estruturas de dados.
+- Referências a arquivos externos.
+- Conteúdos vazios.
+
+O Probe não precisa compreender semanticamente o conteúdo. A interpretação pertence ao desenvolvedor.
+
+## 6.3. Operações sobre variáveis
+
+O desenvolvedor pode consultar e modificar variáveis diretamente.
+
+```python
+vars.pergunta
+```
+
+```python
+vars.pergunta = ["Onde você estava?"]
+```
+
+```python
+vars.pergunta.append("Você conhecia Ricardo?")
+```
+
+A operação `append()` deve possuir comportamento documentado e previsível conforme o tipo de conteúdo.
+
+Ela representa uma operação de acréscimo, não necessariamente o comportamento convencional de uma lista Python.
+
+A semântica exata para cada tipo deve ser definida na implementação.
+
+# 7. Persistência e histórico
+
+## 7.1. O objeto history
+
+O objeto `history` funciona como interface unificada para acessar os dados persistidos pelo Probe.
+
+Tudo que estiver armazenado no banco, seja histórico ou não, deve estar acessível por meio dessa estrutura.
+
+Exemplos:
+
+```python
+history.config
+history.prompt
+history.vars
+history.models
+history.experiments
+history.responses
+history.runs
+history.sessions
+history.snapshots
+```
+
+O desenvolvedor não precisa memorizar se determinado recurso está em `globals`, `constants`, `settings` ou outra estrutura.
+
+A regra é simples:
+
+**Se o Probe persiste o dado, ele pode ser acessado pelo history.**
+
+Essa organização é uma interface lógica. Não significa que todos os dados precisem estar na mesma tabela ou estrutura física do banco.
+
+## 7.2. Persistência não significa imutabilidade
+
+Estar armazenado no `history` não significa que um recurso seja imutável.
+
+Os recursos possuem regras próprias de alteração.
+
+Exemplos:
+
+```python
+history.config
+history.config.analise.append("./nova_dimensao.json")
+```
+
+Um prompt pode estar persistido e continuar editável.
+
+Uma configuração pode ser modificada e persistida novamente.
+
+Já um snapshot associado a uma execução deve permanecer imutável para garantir a reprodução do experimento.
+
+## 7.3. Consulta histórica
+
+O acesso a versões anteriores deve ser direto:
+
+```python
+history.prompt --id 3
+
+history.vars.o_que_voce_sabe --id 4
+
+history.config --id 2
+```
+
+O console exibe o conteúdo correspondente à consulta.
+
+## 7.4. Registro de operações
+
+Operações bem-sucedidas que alteram dados persistidos devem ser registradas.
+
+Operações recusadas por erro não devem gerar registros no histórico.
+
+Exemplo:
+
+```python
+history.config.analise.nao_existe.append("./nova_dimensao.json")
+```
+
+Se o atributo não existir, o Probe apresenta uma mensagem de erro, mas não registra a tentativa como uma alteração.
+
+A saída do console e o histórico persistente possuem finalidades distintas.
+
+O histórico deve representar operações efetivamente realizadas e estados válidos, não tentativas malsucedidas.
+
+## 7.5. Rollback e recuperação
+
+O desenvolvedor pode recuperar versões anteriores sem apagar o histórico.
+
+Exemplo:
+
+```text
+rollback prompt --id 4
+```
+
+A operação recupera o conteúdo da versão 4 como estado de trabalho atual.
+
+O rollback não deve sobrescrever automaticamente o arquivo original nem apagar versões posteriores.
+
+A recuperação deve ser registrada como uma nova operação.
+
+# 8. Arquivos e snapshots
+
+O Probe permite associar arquivos externos às variáveis e aos contextos.
+
+É necessário distinguir:
+
+- **File:** referência a um arquivo externo.
+- **Working state:** conteúdo atual em edição.
+- **Saved file:** conteúdo gravado no arquivo externo.
+- **Snapshot:** cópia imutável utilizada em uma execução.
+
+O desenvolvedor pode trabalhar com arquivos externos ou fornecer diretamente conteúdos em formato de string.
+
+O Probe não deve criar arquivos automaticamente apenas porque recebeu uma string.
+
+Alterações no estado de trabalho não devem sobrescrever automaticamente os arquivos originais.
+
+Cada execução deve preservar o conteúdo exato utilizado, independentemente de alterações posteriores nos arquivos externos.
+
+# 9. Experimentação e chat
+
+O ambiente de chat permite executar interações individuais e testes em lote.
+
+## 9.1. Chat individual
+
+Permite conversar com o modelo utilizando o prompt e os contextos atuais.
+
+É utilizado principalmente durante o desenvolvimento e a exploração inicial do comportamento.
+
+## 9.2. Testes em lote
+
+O comando:
+
+```bash
+chat test
+```
+
+executa o experimento configurado.
+
+O Probe percorre todas as combinações das variáveis parametrizadas, mantendo fixos os contextos definidos como constantes.
+
+Exemplo:
+
+```python
+vars.o_que_voce_sabe = "./o_que_voce_sabe.var"
+
+vars.possiveis_respostas = [
+    "Resposta 1",
+    "Resposta 2",
+    "Resposta 3"
+]
+
+vars.pergunta = [
+    "Onde você estava?",
+    "Você conhecia Ricardo?",
+    "Por que não compareceu?"
+]
+```
+
+Nesse exemplo:
+
+- `o_que_voce_sabe` permanece fixo.
+- `possiveis_respostas` é percorrida.
+- `pergunta` é percorrida.
+
+São produzidas nove combinações.
+
+O total de execuções corresponde ao produto das opções das variáveis parametrizadas, considerando também as iterações configuradas.
+
+## 9.3. Múltiplos contextos
+
+O desenvolvedor pode cadastrar diferentes contextos e configurar quais dimensões devem variar durante um experimento.
+
+Em cenários específicos, basta executar:
+
+```bash
+chat test
+```
+
+Em experimentos com múltiplos contextos, o desenvolvedor pode selecionar explicitamente os conjuntos e intervalos que deseja explorar.
+
+A seleção deve permitir índices individuais e intervalos.
+
+Exemplos:
+
+```bash
+chat test --possiveis_respostas 0
+```
+
+```bash
+chat test --possiveis_respostas 0,2,10
+```
+
+```bash
+chat test --o_que_voce_sabe 0-3 --possiveis_respostas 10-14
+```
+
+A seleção deve ser registrada com os conteúdos efetivamente utilizados, e não somente com os índices.
+
+## 9.4. Geração de perguntas similares
+
+O comando:
+
+```bash
+chat similar "Onde você estava naquela noite?"
+```
+
+permite gerar perguntas alternativas a partir de uma pergunta original.
+
+Também é possível selecionar perguntas de uma variável:
+
+```bash
+chat similar --pergunta 0-10
+```
+
+A geração de perguntas e a execução dos testes são operações independentes.
+
+O desenvolvedor deve poder revisar, editar, excluir e acrescentar perguntas antes de utilizá-las nos testes.
+
+## 9.5. Acréscimo temporário de entrada
+
+A opção `--append` pode permitir acrescentar conteúdo à entrada de uma execução sem modificar o prompt original.
+
+Exemplo:
+
+```bash
+chat test --append "Onde você estava naquela noite?"
+```
+
+A semântica exata dessa operação deve ser definida na implementação.
+
+# 10. Avaliação das respostas
+
+A avaliação é uma etapa independente da geração das respostas.
+
+O Probe deve permitir analisar as respostas geradas com critérios definidos pelo desenvolvedor.
+
+## 10.1. Resposta ideal
+
+A análise utiliza respostas ideais como referência.
+
+Essas respostas devem estar previamente cadastradas e associadas às perguntas ou aos casos correspondentes.
+
+O desenvolvedor não precisa inseri-las novamente a cada análise, desde que a associação esteja disponível.
+
+Caso não exista uma resposta ideal associada, o Probe deverá solicitar a referência necessária antes de executar a análise.
+
+## 10.2. Dimensões iniciais
+
+### Fidelidade ao conhecimento
+
+Avalia se o modelo respeita as informações disponíveis no contexto.
+
+Verifica se inventa fatos, contradiz informações ou revela conhecimento que não deveria possuir.
+
+### Coerência comportamental
+
+Avalia se a resposta atende ao que foi perguntado e apresenta o conteúdo essencial esperado.
+
+Não exige reprodução literal da resposta ideal.
+
+### Similaridade da resposta
+
+Avalia a proximidade semântica entre a resposta gerada e a referência ideal.
+
+É uma dimensão complementar, não uma medida absoluta de qualidade.
+
+## 10.3. Critérios e thresholds
+
+Cada dimensão pode possuir critérios e limites definidos pelo desenvolvedor.
+
+O Probe não deve impor uma pontuação global automática nem determinar universalmente o que representa uma boa resposta.
+
+Os resultados devem apresentar individualmente:
+
+- Pontuação.
+- Threshold.
+- Indicador de aprovação ou alerta.
+- Justificativa da avaliação.
+
+A avaliação por LLM é probabilística e deve ser interpretada como uma estimativa, não como verdade objetiva.
+
+# 11. Fluxo de análise
+
+A análise pode ser executada separadamente ou como parte do teste.
+
+### Execução sem análise
+
+```bash
+chat test
+```
+
+Gera as respostas e registra a execução.
+
+### Análise da última execução
+
+```bash
+chat analise --last
+```
+
+Recupera a última execução e realiza a análise sem gerar novamente as respostas.
+
+### Execução seguida de análise
+
+```bash
+chat test --analise
+```
+
+Executa os testes e inicia a análise ao terminar.
+
+A análise deve ser registrada como uma operação independente, associada à execução original.
+
+Isso permite analisar novamente o mesmo conjunto de respostas utilizando outros critérios ou modelos avaliadores, sem repetir a geração.
+
+# 12. Histórico visual e rastreabilidade
+
+O Probe deve apresentar visualmente as operações realizadas no console.
+
+A biblioteca `rich.console` é uma candidata para essa camada.
+
+O console deve distinguir visualmente:
+
+- Comandos.
+- Comentários.
+- Consultas.
+- Alterações.
+- Execuções.
+- Resultados.
+- Mensagens de erro.
+
+A representação visual deve ser separada do registro estruturado dos eventos.
+
+O registro interno deve preservar informações como:
+
+- Tipo de operação.
+- Conteúdo.
+- Data e horário.
+- Recurso afetado.
+- Estado resultante.
+- Referência à execução ou sessão correspondente.
+
+O histórico persistente não deve ser confundido com a saída visual do console.
+
+# 13. Arquitetura tecnológica
+
+A primeira versão pode ser desenvolvida inteiramente em Python.
+
+Tecnologias candidatas:
+
+| Tecnologia | Utilização |
+|---|---|
+| Python | Linguagem principal |
+| prompt_toolkit | Console interativo |
+| Rich | Formatação e apresentação |
+| SQLite | Persistência local |
+| Sistema de arquivos | Snapshots e arquivos associados |
+
+A arquitetura interna deve manter responsabilidades separadas, mesmo que a implementação permaneça em um único processo.
+
+Possíveis módulos:
 
 ```text
 probe/
-├── probe.yaml
-├── experiments/
-│   └── customer_assistant.yaml
-├── prompts/
-│   └── assistant.txt
-├── tests/
-├── scripts/
-│   ├── python/
-│   │   └── prepare_data.py
-│   ├── javascript/
-│   │   └── transform_data.js
-│   └── sql/
-│       └── customer_data.sql
-└── results/
+├── core/
+├── engine/
+├── execution/
+├── evaluation/
+├── session/
+├── persistence/
+├── snapshots/
+├── adapters/
+└── cli/
 ```
 
-O Engine não deverá precisar conhecer a implementação interna de cada script.
+A separação facilita a evolução do projeto sem introduzir complexidade distribuída prematuramente.
 
-A comunicação deverá ocorrer por contratos independentes da linguagem, preferencialmente utilizando JSON.
+# 14. Monitoramento futuro
 
-Os scripts recebem os dados necessários e devolvem resultados estruturados.
+O monitoramento é uma evolução futura do Probe.
 
-# 5. Integração com ferramentas externas
+A proposta é aproveitar os mecanismos de execução e avaliação para acompanhar o comportamento de modelos em ambientes externos.
 
-O Probe não tem como objetivo substituir ferramentas de orquestração, agendamento ou automação.
+Essa evolução poderá exigir:
 
-Ferramentas externas continuam responsáveis por decidir quando executar um experimento.
+- Execuções recorrentes.
+- Integrações externas.
+- Histórico de comportamento.
+- Alertas.
+- Comparação de resultados ao longo do tempo.
 
-O Probe é responsável por preparar e executar os experimentos.
+O monitoramento não deve determinar a arquitetura inicial da ferramenta.
 
-Exemplos de ferramentas que poderão integrá-lo:
+# 15. Filosofia de desenvolvimento
 
-- Apache Airflow.
-- Cron.
-- Jenkins.
-- GitHub Actions.
-- Prefect.
-- Dagster.
-- Outros sistemas capazes de executar processos externos.
+O Probe deve crescer a partir de necessidades reais de experimentação.
 
-### Exemplo de execução com Airflow
+A prioridade é construir uma ferramenta simples, previsível e extensível.
 
-Imagine que uma aplicação de atendimento receba novas interações continuamente.
+As abstrações devem reduzir o esforço operacional sem retirar do desenvolvedor o controle sobre as decisões experimentais.
 
-A cada hora, o Airflow poderá:
+O console deve ser suficientemente intuitivo para que o desenvolvedor consiga explorar os recursos sem precisar memorizar detalhes da implementação.
 
-1. Consultar as interações recentes.
-2. Preparar os dados de avaliação.
-3. Executar o Probe com uma configuração específica.
-4. Armazenar os resultados.
-5. Continuar o pipeline conforme o resultado da execução.
+A persistência deve garantir rastreabilidade e reprodução, sem impor imutabilidade a todos os recursos.
 
-Exemplo:
+A Engine deve executar as operações solicitadas, preservar seus resultados e permitir que o desenvolvedor compreenda como cada resultado foi produzido.
 
-```bash
-probe test --config experiments/customer_assistant.yaml
-```
+# 16. Estado experimental e pontos em aberto
 
-O Probe deverá retornar um código de saída apropriado para indicar sucesso ou falha, além de disponibilizar os resultados produzidos.
+Os seguintes pontos permanecem sujeitos a definição durante a implementação:
 
-Essa arquitetura permite utilizar o Probe em processos automatizados sem exigir que o desenvolvedor abra a ferramenta e execute testes manualmente.
+1. Estrutura definitiva do manifesto do projeto.
+2. Organização física dos dados persistidos.
+3. Semântica completa das operações sobre variáveis e tipos de dados.
+4. Mecanismo de identificação de contextos fixos e parametrizados.
+5. Organização dos conjuntos de dados e respostas ideais.
+6. Semântica final de `chat similar` e `--append`.
+7. Estrutura dos critérios e configurações de análise.
+8. Convenções definitivas da gramática do console.
+9. Estratégia de versionamento e snapshots.
+10. Estrutura final dos objetos globais.
 
-**Princípio arquitetural:** ferramentas externas decidem quando executar; o Probe decide como preparar, executar e avaliar os experimentos.
+Essas definições devem evoluir conforme os primeiros experimentos com a ferramenta, sem antecipar complexidade desnecessária.
 
-# 6. Arquitetura conceitual
+---
 
-A arquitetura deverá separar responsabilidades para permitir evolução independente dos componentes.
-
-## 6.1 Engine
-
-Núcleo responsável pela execução dos experimentos.
-
-Responsabilidades:
-
-- Interpretar configurações.
-- Gerenciar execuções e iterações.
-- Coordenar adapters.
-- Executar avaliações.
-- Consolidar métricas.
-- Gerar resultados.
-- Controlar erros e estados de execução.
-
-## 6.2 CLI
-
-Interface de linha de comando.
-
-Permite criar, configurar, executar e consultar experimentos.
-
-Deverá oferecer tanto comandos diretos quanto um ambiente interativo.
-
-## 6.3 SDKs
-
-Bibliotecas específicas para diferentes linguagens.
-
-Possibilitam utilizar o Probe em aplicações sem exigir que o desenvolvedor implemente toda a comunicação com o Engine.
-
-Possíveis SDKs:
-
-- Python.
-- Node.js.
-- PHP.
-- Outras linguagens futuramente.
-
-## 6.4 ModelAdapter
-
-Contrato responsável por integrar diferentes provedores e modelos.
-
-O desenvolvedor poderá implementar seu próprio adapter quando o modelo ou serviço desejado não estiver disponível nativamente.
-
-Exemplo conceitual em Python:
-
-```python
-from probe import ModelAdapter
-
-class CustomModelAdapter(ModelAdapter):
-
-    def __init__(self, config):
-        self.client = MyLLMClient(config)
-
-    def generate(self, prompt, context):
-        return self.client.generate(
-            prompt=prompt,
-            context=context
-        )
-```
-
-O Engine deverá utilizar um contrato comum, independentemente do provedor.
-
-## 6.5 Evaluator
-
-Responsável por avaliar respostas conforme as dimensões configuradas.
-
-Um avaliador poderá utilizar:
-
-- Outro LLM.
-- Regras convencionais.
-- Scripts personalizados.
-- Serviços externos.
-
-O mecanismo de avaliação não deverá ficar acoplado ao Engine.
-
-## 6.6 Hooks
-
-Permitem executar scripts em eventos específicos da execução.
-
-Exemplos de eventos:
-
-- `before_execution`
-- `after_generation`
-- `before_evaluation`
-- `after_evaluation`
-- `on_failure`
-
-Os hooks possibilitam validações, transformações, enriquecimento de dados e cálculos personalizados.
-
-A execução deverá possuir controle de erros, timeouts e isolamento adequado.
-
-# 7. Desacoplamento da avaliação
-
-O Probe não deverá possuir um único prompt fixo de avaliação.
-
-O mecanismo de avaliação deverá ser configurável e independente do Engine.
-
-A estrutura deverá separar:
-
-**Dimensão:** o que queremos avaliar.
-
-**Avaliador:** como a dimensão será avaliada.
-
-**Perfil de avaliação:** conjunto de dimensões e avaliadores utilizados em determinado cenário.
-
-Exemplo conceitual:
-
-```json
-{
-  "id": "behavioral_coherence",
-  "name": "Coerência Comportamental",
-  "description": "Avalia se a resposta apresenta o comportamento esperado.",
-  "evaluator": {
-    "type": "llm",
-    "prompt": "evaluators/behavioral_coherence.txt",
-    "model": "gpt-4o-mini"
-  }
-}
-```
-
-O usuário poderá modificar o prompt, trocar o modelo avaliador ou substituir o mecanismo por uma implementação própria.
-
-O sistema deverá preservar a versão das dimensões e dos avaliadores utilizados em cada execução.
-
-Isso é fundamental para comparar resultados históricos corretamente.
-
-# 8. Perfis de avaliação
-
-Um perfil reúne dimensões e avaliadores adequados a determinado tipo de aplicação.
-
-Exemplos:
-
-**Assistente virtual**
-- Fidelidade ao conhecimento.
-- Similaridade com a resposta.
-- Coerência comportamental.
-- Clareza.
-- Objetividade.
-
-**Agente especializado**
-- Precisão técnica.
-- Fidelidade às fontes.
-- Consistência contextual.
-- Segurança.
-
-**Personagem virtual**
-- Fidelidade ao conhecimento.
-- Coerência comportamental.
-- Consistência da personalidade.
-- Coerência temporal.
-
-Os perfis deverão funcionar como configurações reutilizáveis, evitando que o desenvolvedor precise configurar todas as dimensões para cada experimento.
-
-# 9. Interface de linha de comando
-
-O Probe deverá oferecer uma experiência simples e interativa.
-
-Ao executar:
-
-```bash
-probe
-```
-
-O usuário entra em um terminal interativo, semelhante à experiência de clientes de banco de dados como o MySQL.
-
-Exemplo:
-
-```text
-Probe v0.1.0
-
-Project: customer-assistant
-Model: gpt-4o-mini
-
-probe>
-```
-
-Também deverá aceitar comandos diretamente:
-
-```bash
-probe test
-probe preview
-probe prompt list
-probe test list
-probe workflow run customer_assistant
-```
-
-## 9.1 Comandos previstos
-
-| Comando | Responsabilidade |
-|---|---|
-| `init` | Inicializar um projeto |
-| `config` | Configurar o projeto |
-| `prompt` | Criar, listar, editar e selecionar prompts |
-| `test` | Criar, listar e executar testes |
-| `chat` | Experimentar interativamente com um modelo |
-| `preview` | Visualizar resultados |
-| `help` | Exibir ajuda |
-| `exit` | Encerrar o ambiente interativo |
-
-Os comandos deverão oferecer orientação contextual.
-
-Por exemplo, se o usuário tentar executar um experimento sem configurar um modelo, o Probe deverá explicar o problema e indicar como resolvê-lo.
-
-A experiência inicial deverá priorizar simplicidade, permitindo que um desenvolvedor execute seu primeiro teste em poucos minutos.
-
-## 9.2 Ambiente de chat
-
-O comando `chat` permitirá experimentar diretamente com um modelo utilizando o prompt e o contexto selecionados.
-
-O ambiente deverá permitir:
-
-- Conversar com o modelo.
-- Testar instruções complementares.
-- Criar e experimentar subprompts.
-- Modificar configurações.
-- Salvar interações como cenários de teste.
-- Reutilizar conversas em experimentos.
-
-Os subprompts poderão ser inseridos em posições específicas de um prompt principal utilizando placeholders.
-
-Exemplo:
-
-```text
-Você é um assistente especializado.
-
-{{subprompt1}}
-
-{{subprompt2}}
-```
-
-O Probe será responsável por compor os blocos antes da execução.
-
-As mensagens deverão preservar sua estrutura e seus papéis, como system, developer e user, em vez de serem concatenadas indiscriminadamente em uma única string.
-
-# 10. Versionamento e histórico
-
-O Probe deverá manter histórico das configurações utilizadas em experimentos.
-
-Informações importantes:
-
-- Versão do modelo.
-- Versão do prompt.
-- Versão dos subprompts.
-- Parâmetros de geração.
-- Versões das dimensões.
-- Versões dos avaliadores.
-- Dados de entrada.
-- Resultados das avaliações.
-
-Isso permitirá reproduzir experimentos e identificar se mudanças no resultado vieram da aplicação, dos dados ou do próprio mecanismo de avaliação.
-
-# 11. Resultados e relatórios
-
-Cada execução deverá gerar resultados estruturados.
-
-O relatório poderá apresentar:
-
-- Quantidade de perguntas executadas.
-- Quantidade de iterações.
-- Médias por dimensão.
-- Resultados por pergunta.
-- Respostas individuais.
-- Respostas sinalizadas.
-- Quantidade de ocorrências por tipo de problema.
-- Comparações com execuções anteriores.
-
-As flags devem indicar respostas que merecem investigação, não necessariamente erros definitivos.
-
-Uma resposta sinalizada pode indicar problemas no modelo, no prompt, nos dados, no avaliador ou na própria referência utilizada.
-
-As métricas produzidas por avaliadores baseados em LLM devem ser interpretadas como estimativas, e não como verdades absolutas.
-
-# 12. Estratégia de implementação
-
-O desenvolvimento deverá acontecer em etapas.
-
-## Fase 1 — Protótipo em Python
-
-Objetivo: validar o funcionamento e a experiência de uso.
-
-Implementar:
-
-- Engine de execução.
-- ModelAdapter.
-- Avaliação multidimensional.
-- Dimensões nativas.
-- Dimensões personalizadas básicas.
-- Prompts e subprompts.
-- Testes e iterações.
-- Resultados estruturados.
-- CLI interativa.
-- Preparação de dados por scripts.
-- Execução de scripts externos.
-
-Nesta fase, priorizar simplicidade e validação dos conceitos.
-
-## Fase 2 — Consolidação dos contratos
-
-Definir contratos independentes da linguagem:
-
-- Comunicação entre Engine e adapters.
-- Comunicação com scripts externos.
-- Estrutura dos experimentos.
-- Estrutura das avaliações.
-- Estrutura dos resultados.
-- Contratos dos SDKs.
-
-O objetivo é evitar que a implementação em Python se torne uma dependência conceitual da arquitetura definitiva.
-
-## Fase 3 — Implementação em Go
-
-Após validar o protótipo, desenvolver a implementação de produção em Go.
-
-Motivações:
-
-- Distribuição como executável independente.
-- Facilidade de integração com diferentes linguagens.
-- Concorrência.
-- Boa estrutura para execução de processos externos.
-- Facilidade de empacotamento e distribuição.
-
-A arquitetura pretendida será:
-
-```text
-              SDKs
-        Python | Node | PHP
-               |
-               v
-          Probe Engine
-               |
-       +-------+-------+
-       |       |       |
-    Models  Evaluators Scripts
-```
-
-O Engine poderá operar localmente ou, futuramente, como serviço.
-
-## Fase 4 — Expansão
-
-Possíveis funcionalidades futuras:
-
-- Mais SDKs.
-- Mais provedores de modelos.
-- Avaliadores personalizados.
-- Perfis compartilháveis.
-- Comparação histórica.
-- Monitoramento contínuo.
-- Relatórios avançados.
-- Interface web.
-- Execução remota de experimentos.
-- Integração com plataformas externas.
-
-# 13. Decisões e princípios arquiteturais
-
-As seguintes decisões orientam o projeto:
-
-1. O Probe é um framework de experimentação e avaliação de aplicações com LLMs, não um orquestrador genérico de workflows.
-2. Ferramentas externas são responsáveis pelo agendamento e disparo das execuções.
-3. O Engine deve ser independente dos provedores de modelos.
-4. O mecanismo de avaliação deve ser desacoplado do Engine.
-5. Dimensões nativas devem coexistir com dimensões personalizadas.
-6. Desenvolvedores devem poder implementar seus próprios adapters e avaliadores.
-7. Scripts de preparação e processamento devem suportar diferentes linguagens.
-8. A comunicação entre componentes deve utilizar contratos independentes da linguagem.
-9. A CLI deve oferecer comandos diretos e um ambiente interativo.
-10. A experiência padrão deve ser simples, mas permitir configurações avançadas.
-11. Resultados e configurações devem ser versionados.
-12. O protótipo será desenvolvido em Python antes da implementação definitiva em Go.
-13. Otimizações como cache deverão ser implementadas quando houver necessidade mensurável, evitando complexidade prematura.
-
-# 14. Posicionamento do produto
-
-O Probe busca oferecer aos desenvolvedores uma maneira sistemática de testar, comparar e monitorar o comportamento de aplicações baseadas em LLMs.
-
-Em vez de depender exclusivamente de testes manuais e avaliações subjetivas, o desenvolvedor poderá definir critérios de qualidade, criar experimentos reproduzíveis e integrar avaliações aos processos de desenvolvimento e produção.
-
-**O objetivo central do Probe é permitir que aplicações baseadas em IA tenham seu comportamento testado e avaliado continuamente, assim como aplicações tradicionais possuem testes automatizados para validar seu funcionamento.**
-
-# 15. Estado de desenvolvimento e natureza experimental
-
-O Probe está em estágio inicial de desenvolvimento. Todas as funcionalidades, propostas, conceitos, decisões arquiteturais e diretrizes descritas neste documento possuem caráter experimental e representam apenas a visão atual do projeto.
-
-Nada do que está documentado deve ser interpretado como uma definição definitiva ou um compromisso de implementação. Ao longo do desenvolvimento, qualquer aspecto poderá ser modificado, ampliado, substituído ou completamente descartado, incluindo funcionalidades, tecnologias, arquitetura, objetivos e até mesmo a própria visão e direcionamento do projeto.
-
-Novas ideias e possibilidades poderão ser incorporadas a qualquer momento, assim como decisões anteriormente estabelecidas poderão deixar de fazer sentido diante de novos aprendizados, experimentações ou necessidades identificadas.
-
-Este documento deve ser entendido como um registro vivo da intenção e das hipóteses atuais para o Probe, e não como uma especificação definitiva do produto.
+**Probe — An experiment environment for language model behavior.**
